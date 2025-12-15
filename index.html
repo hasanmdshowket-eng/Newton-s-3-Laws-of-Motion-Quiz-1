@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 Science: Newton's Laws of Motion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e6f7ff 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .exam-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0891b2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .timer-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .timer {
+            font-size: 1.8em;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            color: #059669;
+            transition: color 0.3s;
+        }
+
+        .timer.warning {
+            color: #d97706;
+        }
+
+        .timer.danger {
+            color: #dc2626;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .student-info {
+            padding: 25px 30px;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+
+        .input-group input {
+            padding: 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #0891b2;
+            box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: linear-gradient(90deg, #1e3a8a 0%, #0891b2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title span {
+            font-size: 0.8em;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8fafc;
+            border-left: 4px solid #0891b2;
+            border-radius: 0 8px 8px 0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .question:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #1e3a8a;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .mcq-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .mcq-options label {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mcq-options label:hover {
+            border-color: #0891b2;
+            background: #f0f9ff;
+        }
+
+        .mcq-options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .mcq-options input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: #0891b2;
+        }
+
+        .hint {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 0.95em;
+            color: #92400e;
+            margin-top: 12px;
+        }
+
+        .hint strong {
+            color: #d97706;
+        }
+
+        .open-ended-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: 'Times New Roman', serif;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            min-height: 60px;
+        }
+
+        .open-ended-input:focus {
+            outline: none;
+            border-color: #0891b2;
+            box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
+        }
+
+        .data-table {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: #1e3a8a;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .graph-placeholder {
+            background: white;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 15px 0;
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            padding: 30px;
+            background: #f8fafc;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #059669 0%, #0891b2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+            transform: translateY(-2px);
+        }
+
+        .report-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .report-content {
+            background: white;
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .report-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0891b2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px 12px 0 0;
+            text-align: center;
+        }
+
+        .report-body {
+            padding: 30px;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+            border: 2px solid #10b981;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981 0%, #0891b2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 2.2em;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .analysis-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #0891b2;
+        }
+
+        .analysis-section h3 {
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+
+        .analysis-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .analysis-section li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .analysis-section li:before {
+            content: "•";
+            position: absolute;
+            left: 10px;
+            color: #0891b2;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .prep-plan {
+            background: linear-gradient(135deg, #fff7ed 0%, #fffbee 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .prep-plan h3 {
+            color: #92400e;
+            margin-bottom: 15px;
+        }
+
+        .prep-plan ol {
+            padding-left: 20px;
+        }
+
+        .prep-plan li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        .download-section {
+            text-align: center;
+            padding: 25px;
+            background: #f8fafc;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .answer-key {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .answer-key h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .answer-item {
+            background: white;
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #10b981;
+        }
+
+        .answer-item.wrong {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .answer-item h4 {
+            color: #1e3a8a;
+            margin-bottom: 5px;
+        }
+
+        .answer-item p {
+            font-size: 0.95em;
+            color: #475569;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981 0%, #0891b2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .warning-message {
+            display: none;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #92400e;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="exam-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="timer-container">
+                <div>Time Remaining</div>
+                <div class="timer" id="timer">40:00</div>
+            </div>
+            <h1>Grade 8 Science Examination</h1>
+            <p>Newton's 3 Laws of Motion</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Teacher: MD Showket Hasan | Duration: 40 minutes | Total Marks: 100</p>
+        </div>
+
+        <!-- Student Information -->
+        <div class="student-info">
+            <div class="input-group">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" name="studentName" required placeholder="Enter your full name">
+            </div>
+            <div class="input-group">
+                <label for="studentNumber">Student Number:</label>
+                <input type="text" id="studentNumber" name="studentNumber" required placeholder="Enter your student ID">
+            </div>
+        </div>
+
+        <!-- Warning Message -->
+        <div class="warning-message" id="warningMessage">
+            ⚠️ Less than 5 minutes remaining! Complete your answers soon.
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Exam Form -->
+        <form id="examForm">
+            <div class="content">
+                <!-- Section 1: MCQs -->
+                <div class="section">
+                    <div class="section-title">
+                        SECTION 1: Multiple Choice Questions
+                        <span>[25 Questions × 2 marks = 50 marks]</span>
+                    </div>
+
+                    <!-- MCQ Questions will be dynamically generated here -->
+                    <div id="mcqContainer"></div>
+                </div>
+
+                <!-- Section 2: Open-Ended -->
+                <div class="section">
+                    <div class="section-title">
+                        SECTION 2: Open-Ended Questions
+                        <span>[10 Questions × 5 marks = 50 marks]</span>
+                    </div>
+
+                    <!-- Open-Ended Questions will be dynamically generated here -->
+                    <div id="openEndedContainer"></div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button type="button" class="btn btn-secondary" onclick="confirmEarlySubmission()">
+                    Submit Early
+                </button>
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    Submit Answer Sheet
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="report-modal" id="reportModal">
+        <div class="report-content">
+            <button class="close-btn" onclick="closeReport()">&times;</button>
+            <div class="report-header">
+                <h2>📊 Detailed Grading Report</h2>
+                <p id="reportStudentInfo"></p>
+            </div>
+            <div class="report-body" id="reportBody">
+                <!-- Report content will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ANSWER KEY AND QUESTION DATA
+        const answerKey = {
+            // Section 1: MCQs (question: correctAnswer)
+            1: 'b', 2: 'c', 3: 'c', 4: 'c', 5: 'b', 6: 'c', 7: 'c', 8: 'c', 9: 'c', 10: 'b',
+            11: 'a', 12: 'b', 13: 'c', 14: 'c', 15: 'c', 16: 'b', 17: 'b', 18: 'c', 19: 'b', 20: 'c',
+            21: 'c', 22: 'b', 23: 'c', 24: 'c', 25: 'c'
+        };
+
+        // Open-ended question grading keywords
+        const openEndedCriteria = {
+            1: { keywords: ['inertia', 'resist', 'straight', 'continue'], score: 5 },
+            2: { keywords: ['33', '1.65', '1.7', 'times'], score: 5 },
+            3: { keywords: ['bowling', 'greater', 'mass', 'inertia'], score: 5 },
+            4: { keywords: ['equal', 'opposite'], score: 5 },
+            5: { keywords: ['b', 'a', 'c', 'car b', 'car c'], score: 5 },
+            6: { keywords: ['student', 'times', '2', 'twice'], score: 5 },
+            7: { keywords: ['mass', 'inertia', 'resist', 'heavier'], score: 5 },
+            8: { keywords: ['2', '2', '4', '2 m/s²', '4 m/s²'], score: 5 },
+            9: { keywords: ['b', 'true', 'mass', 'smaller', 'acceleration'], score: 5 },
+            10: { keywords: ['14', 'upward', 'constant', 'terminal'], score: 5 }
+        };
+
+        // Question categorization for analysis
+        const questionCategories = {
+            'Inertia & First Law': [1, 2, 3, 4, 9, 16, 17, 22, '1oe', '7oe', '10oe'],
+            'Second Law (F=ma)': [5, 6, 8, 11, 14, 15, 18, 19, 21, 23, 25, '2oe', '5oe', '6oe', '8oe', '9oe'],
+            'Third Law (Action-Reaction)': [7, 10, 12, 13, 20, 24, '4oe', '9oe']
+        };
+
+        // Timer variables
+        let timeRemaining = 2400; // 40 minutes in seconds
+        let timerInterval;
+
+        // Generate MCQ Questions
+        function generateMCQs() {
+            const mcqData = [
+                {
+                    q: "Inertia is best defined as:",
+                    options: ["A force that pushes objects forward", "The tendency to resist changes in motion", "The speed of a falling object", "A type of friction"],
+                    hint: "Think about what happens to you when a bus suddenly stops. Do you lean forward or backward? What does that tell you about your body's 'preference' for motion?"
+                },
+                {
+                    q: "According to Newton's First Law, an object moving at constant velocity will:",
+                    options: ["Gradually slow down", "Change direction randomly", "Continue moving forever without any force acting on it", "Speed up over time"],
+                    hint: "Remember the word 'unless.' What condition must be met for the motion to change? Consider the role of friction in the real world."
+                },
+                {
+                    q: "Which object has the greatest inertia?",
+                    options: ["A 50 g tennis ball", "A 1 kg book", "A 500 kg motorcycle", "A 10 g feather"],
+                    hint: "Inertia is directly related to one measurable property. Which property makes it harder to start or stop something?"
+                },
+                {
+                    q: "A book is resting on a table. The forces acting on it are balanced. What is the book's acceleration?",
+                    options: ["9.8 m/s²", "1 m/s²", "0 m/s²", "Cannot be determined"],
+                    hint: "What does Newton's First Law say about objects at rest when forces are balanced? Think about the mathematical definition of acceleration."
+                },
+                {
+                    q: "The Newton (N) as a unit of force is defined as:",
+                    options: ["The force needed to lift 1 kg", "The force that gives 1 kg mass an acceleration of 1 m/s²", "The weight of 1 kg on Earth", "The force of gravity on all objects"],
+                    hint: "Look at the formula F=ma. If mass is 1 kg and acceleration is 1 m/s², what does the force equal?"
+                },
+                {
+                    q: "Study the table below showing a rocket's mass and thrust over time:<div class='data-table'><table><tr><th>Time (s)</th><th>Rocket Mass (kg)</th><th>Thrust Force (N)</th></tr><tr><td>0</td><td>500</td><td>0</td></tr><tr><td>10</td><td>400</td><td>6,000</td></tr><tr><td>20</td><td>300</td><td>6,000</td></tr><tr><td>30</td><td>200</td><td>6,000</td></tr></table></div>At which time interval would the rocket's acceleration be GREATEST?",
+                    options: ["0-10 seconds", "10-20 seconds", "20-30 seconds", "Acceleration remains constant"],
+                    hint: "Use F=ma and rearrange it to a=F/m. As fuel burns, mass decreases but thrust stays constant. What happens to acceleration when mass gets smaller?"
+                },
+                {
+                    q: "In an action-reaction pair, the two forces:",
+                    options: ["Act on the same object", "Cancel each other out", "Act on different objects", "Are always balanced"],
+                    hint: "When you push on a wall, the wall pushes back on YOU. Where is each force being applied? Are you and the wall the same object?"
+                },
+                {
+                    q: "A 20 N force accelerates a 5 kg box at 4 m/s². If the force is doubled to 40 N, the new acceleration will be:",
+                    options: ["2 m/s²", "4 m/s²", "8 m/s²", "16 m/s²"],
+                    hint: "Look at the direct proportionality in F=ma. If force doubles while mass stays constant, what must happen to acceleration?"
+                },
+                {
+                    q: "A graph shows a car's velocity remaining at 30 km/h for 5 minutes. According to Newton's First Law, the net force on the car is:",
+                    options: ["Increasing", "Decreasing", "Zero", "30 N"],
+                    hint: "Constant velocity means no change in motion. What does the First Law say about the net force when velocity doesn't change?"
+                },
+                {
+                    q: "Which scenario BEST demonstrates Newton's Third Law?",
+                    options: ["A ball falling to the ground", "A rocket pushing exhaust gases backward to move forward", "A car braking at a stop sign", "A book sliding to a halt"],
+                    hint: "Think about what the rocket 'throws backward' and what happens to the rocket as a result. What are the two objects interacting?"
+                },
+                {
+                    q: "According to the table below, which object experiences the LEAST acceleration?<div class='data-table'><table><tr><th>Object</th><th>Mass (kg)</th><th>Applied Force (N)</th></tr><tr><td>A</td><td>2</td><td>10</td></tr><tr><td>B</td><td>5</td><td>20</td></tr><tr><td>C</td><td>10</td><td>30</td></tr><tr><td>D</td><td>15</td><td>45</td></tr></table></div>",
+                    options: ["Object A", "Object B", "Object C", "Object D"],
+                    hint: "Calculate a=F/m for each. Look for the smallest result. Which combination of relatively large mass and relatively small force gives the smallest acceleration?"
+                },
+                {
+                    q: "Unbalanced forces acting on an object always cause:",
+                    options: ["The object to stop immediately", "A change in the object's velocity", "The object to become heavier", "The object to lose mass"],
+                    hint: "What are the three ways velocity can change? Think about speed, direction, or both."
+                },
+                {
+                    q: "A swimmer pushes backward on the water with a force of 80 N. According to Newton's Third Law, the water pushes the swimmer forward with a force of:",
+                    options: ["0 N", "40 N", "80 N", "160 N"],
+                    hint: "The Third Law says forces are equal in magnitude. Remember: 'equal and opposite.' What does 'equal' mean numerically?"
+                },
+                {
+                    q: "The graph shows force vs. acceleration for three objects (X, Y, Z):<div class='graph-placeholder'>Force-Acceleration Graph: Three diagonal lines. Line X is steepest, Line Z is shallowest, Line Y is in between. All start at origin.</div>Based on the graph's slope, which object has the MOST mass?",
+                    options: ["Object X", "Object Y", "Object Z", "Cannot be determined"],
+                    hint: "From F=ma, we get m=F/a. On a force-acceleration graph, mass is represented by the RATIO of force to acceleration (the slope). Steeper slope means larger mass or smaller mass?"
+                },
+                {
+                    q: "A 60 kg astronaut floating in space throws a 2 kg wrench with 10 N of force. The acceleration of the astronaut will be:",
+                    options: ["Greater than the wrench's acceleration", "Equal to the wrench's acceleration", "Less than the wrench's acceleration", "Zero"],
+                    hint: "The astronaut experiences an equal reaction force. Use a=F/m for both. Who has more mass - the astronaut or the wrench? How does that affect acceleration?"
+                },
+                {
+                    q: "Balanced forces on a moving object cause it to:",
+                    options: ["Slow down gradually", "Continue moving at constant velocity", "Speed up gradually", "Change direction"],
+                    hint: "Review Newton's First Law carefully. Does it say anything about an object's state DEPENDING on whether it's initially at rest or moving?"
+                },
+                {
+                    q: "Which factor does NOT affect inertia?",
+                    options: ["Mass", "Velocity", "Object's material", "Shape of object"],
+                    hint: "Inertia is the resistance to CHANGE in motion. What property DETERMINES this resistance? Is it about 'how much stuff' or 'how fast it's going'?"
+                },
+                {
+                    q: "Study the collision test data:<div class='data-table'><table><tr><th>Vehicle Type</th><th>Mass (kg)</th><th>Crumple Time (ms)</th><th>Force on Dummy (N)</th></tr><tr><td>Compact Car</td><td>1,000</td><td>120</td><td>12,000</td></tr><tr><td>SUV</td><td>2,500</td><td>80</td><td>20,000</td></tr><tr><td>Truck</td><td>3,500</td><td>60</td><td>25,000</td></tr></table></div>Which vehicle's passengers experience the GREATEST change in motion (jolt) during collision?",
+                    options: ["Compact Car", "SUV", "Truck", "All experience the same"],
+                    hint: "'Jolt' relates to how quickly motion changes. Shorter crumple time means faster deceleration. Also consider mass - which vehicle has the greatest resistance to stopping?"
+                },
+                {
+                    q: "Newton's Second Law is represented by the formula:",
+                    options: ["F = m/a", "F = ma", "F = a/m", "F = m - a"],
+                    hint: "Think about the proportionalities. If you want acceleration to increase when force increases, and decrease when mass increases, how should they be arranged?"
+                },
+                {
+                    q: "When a baseball bat hits a ball, the action force is on:",
+                    options: ["The ball only", "The bat only", "Both bat and ball equally", "The air"],
+                    hint: "Action and reaction forces act on DIFFERENT objects. If the bat exerts a force ON THE BALL, what object experiences the reaction force?"
+                },
+                {
+                    q: "The graph shows three objects with different masses experiencing the same force over 5 seconds:<div class='graph-placeholder'>Velocity-Time Graph: Three lines. Object A shows small velocity increase, Object B moderate, Object C largest increase. All start at v=0.</div>Which object has the SMALLEST mass?",
+                    options: ["Object A", "Object B", "Object C", "All have same mass"],
+                    hint: "Same force means different accelerations based on mass. Which line shows the GREATEST acceleration (steepest slope)? Remember a = Δv/Δt."
+                },
+                {
+                    q: "In which environment would Newton's First Law be most clearly demonstrated?",
+                    options: ["On Earth with friction", "In deep space with no forces", "Underwater", "In a hurricane"],
+                    hint: "The First Law describes motion when NO unbalanced forces act. Where would you find the LEAST amount of friction, air resistance, and gravity?"
+                },
+                {
+                    q: "A 400 kg motorcycle and a 1,200 kg car both experience 2,400 N of braking force. The motorcycle's acceleration will be:",
+                    options: ["One-third the car's acceleration", "The same as the car's acceleration", "Three times the car's acceleration", "Zero"],
+                    hint: "Calculate a=F/m for both. Motorcycle has 1/3 the mass. If mass is smaller, does acceleration increase or decrease proportionally?"
+                },
+                {
+                    q: "Action-reaction forces:",
+                    options: ["Always balance each other out", "Can never produce motion", "Act on two different objects", "Are only equal when objects have same mass"],
+                    hint: "Consider the gun and bullet example. The forces are equal, but both move because each force acts on a DIFFERENT object. Do they cancel out if they're on different objects?"
+                },
+                {
+                    q: "A student pushes a 40 kg box with 80 N force across a frictionless floor. After 3 seconds, the box's speed will be:",
+                    options: ["2 m/s", "4 m/s", "6 m/s", "8 m/s"],
+                    hint: "First find acceleration using F=ma. Then use v = at (starting from rest). Break it into two steps: what is the acceleration, and then what speed does that produce after 3 seconds?"
+                }
+            ];
+
+            const container = document.getElementById('mcqContainer');
+            mcqData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <div class="question-number">Question ${index + 1}</div>
+                    <div class="question-text">${item.q}</div>
+                    <div class="mcq-options">
+                        ${item.options.map((opt, optIndex) => `
+                            <label>
+                                <input type="radio" name="q${index + 1}" value="${String.fromCharCode(97 + optIndex)}">
+                                <span>(${String.fromCharCode(97 + optIndex)}) ${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div class="hint">
+                        <strong>Guided Learning Hint:</strong> ${item.hint}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        // Generate Open-Ended Questions
+        function generateOpenEnded() {
+            const openEndedData = [
+                {
+                    q: "Imagine you're designing a space station with artificial gravity using rotation. Based on Newton's First Law, why would astronauts feel pushed outward against the station's inner wall?<div class='data-table'><table><tr><th>Object Mass</th><th>Station Rotation Speed</th><th>Outward Force Felt</th></tr><tr><td>60 kg person</td><td>10 rpm</td><td>Medium</td></tr><tr><td>60 kg person</td><td>20 rpm</td><td>Strong</td></tr><tr><td>80 kg person</td><td>10 rpm</td><td>Strong</td></tr></table></div>Provide one reason using inertia.",
+                    hint: "Think about what the astronaut's body 'wants' to do according to the First Law. What does the spinning wall do to the astronaut's path?"
+                },
+                {
+                    q: "A rocket burns fuel and loses mass. According to the data below, calculate how many times greater its acceleration is at 300 kg compared to 500 kg:<div class='data-table'><table><tr><th>Rocket Mass</th><th>Thrust Force</th><th>Acceleration</th></tr><tr><td>500 kg</td><td>10,000 N</td><td>20 m/s²</td></tr><tr><td>300 kg</td><td>10,000 N</td><td>?</td></tr></table></div>",
+                    hint: "Use a=F/m. Calculate the missing acceleration first. Then divide the two acceleration values to find 'how many times greater.'"
+                },
+                {
+                    q: "A baseball (0.15 kg) and a bowling ball (7 kg) are dropped from the same height. Neglecting air resistance, which experiences greater gravitational force? Which has greater inertia?<div class='graph-placeholder'>Force vs Mass for Falling Objects: Straight line through origin showing Force (N) increasing with Mass (kg)</div>",
+                    hint: "Weight is a force (F=mg). Inertia depends on mass. Are these two concepts the same or different? Look at the axes labels on the graph."
+                },
+                {
+                    q: "During a spacewalk, an astronaut throws a tool bag away from the station. Complete the action-reaction statement:<br>'The force of the astronaut on the tool bag is _______ in magnitude and _______ in direction to the force of the tool bag on the astronaut.'",
+                    hint: "Remember 'equal and opposite.' What do these words specifically mean for the two forces in a pair?"
+                },
+                {
+                    q: "Study the velocity-time data for three cars experiencing different net forces:<div class='data-table'><table><tr><th>Time (s)</th><th>Car A Velocity (m/s)</th><th>Car B Velocity (m/s)</th><th>Car C Velocity (m/s)</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>5</td><td>10</td><td>15</td><td>5</td></tr></table></div>Rank Car A, B, and C's accelerations from greatest to least.",
+                    hint: "Acceleration = change in velocity ÷ time. All cars had the same time interval (5 seconds). Which car had the biggest velocity change?"
+                },
+                {
+                    q: "A 50 kg student and a 100 kg teacher are on frictionless scooters. They push off each other with equal force. Who accelerates more? How many times more?",
+                    hint: "Use a=F/m. If F is the same for both, what happens to acceleration when mass is doubled? Halved?"
+                },
+                {
+                    q: "Why is it harder to stop a moving truck than a bicycle moving at the same speed? Mention both mass and inertia in your answer.",
+                    hint: "Which property determines inertia? How does inertia affect resistance to changes in motion? Does the truck's 'want' to keep moving differ from the bicycle's?"
+                },
+                {
+                    q: "Complete the table below by calculating the missing acceleration value (round to nearest whole number):<div class='data-table'><table><tr><th>Scenario</th><th>Mass (kg)</th><th>Force (N)</th><th>Acceleration (m/s²)</th></tr><tr><td>Shopping Cart</td><td>20</td><td>40</td><td>?</td></tr><tr><td>Dog Sled</td><td>50</td><td>100</td><td>?</td></tr><tr><td>Race Car</td><td>800</td><td>3,200</td><td>?</td></tr></table></div>",
+                    hint: "Use a=F/m. For the shopping cart: 40 ÷ 20 = ? Notice the pattern for all three."
+                },
+                {
+                    q: "A hammer strikes a nail. According to Newton's Third Law, which statement is TRUE?<br>a) The hammer exerts more force on the nail than the nail exerts on the hammer, OR<br>b) The nail exerts an equal force on the hammer.<br>Explain in one sentence why the hammer doesn't bounce back as fast as the nail moves forward.<div class='data-table'><table><tr><th>Object</th><th>Mass (kg)</th></tr><tr><td>Nail</td><td>0.01</td></tr><tr><td>Hammer</td><td>0.5</td></tr></table></div>",
+                    hint: "Both statements can't be true. Look at the masses - which object experiences greater acceleration from the same magnitude force?"
+                },
+                {
+                    q: "A parachutist with a mass of 70 kg experiences 700 N of air resistance during descent. What is the NET force acting on the parachutist if Earth's gravity pulls with 686 N? Describe their motion in one word.",
+                    hint: "Net force = sum of forces in opposite directions. Is the upward force (air resistance) greater than, equal to, or less than the downward force (weight)? What does Newton's First Law say about constant velocity?"
+                }
+            ];
+
+            const container = document.getElementById('openEndedContainer');
+            openEndedData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <div class="question-number">Question ${index + 1}</div>
+                    <div class="question-text">${item.q}</div>
+                    <textarea class="open-ended-input" name="oe${index + 1}" placeholder="Type your answer here (be concise)"></textarea>
+                    <div class="hint">
+                        <strong>Guided Learning Hint:</strong> ${item.hint}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        // Timer Function
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                updateProgressBar();
+                
+                // Warning at 5 minutes
+                if (timeRemaining === 300) {
+                    document.getElementById('warningMessage').style.display = 'block';
+                    document.getElementById('timer').classList.add('warning');
+                }
+                
+                // Danger at 1 minute
+                if (timeRemaining === 60) {
+                    document.getElementById('timer').classList.remove('warning');
+                    document.getElementById('timer').classList.add('danger');
+                }
+                
+                // Auto-submit when time runs out
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmit();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function updateProgressBar() {
+            const totalTime = 2400; // 40 minutes
+            const elapsed = totalTime - timeRemaining;
+            const progress = (elapsed / totalTime) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        // Form Submission
+        document.getElementById('examForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitExam(false);
+        });
+
+        function confirmEarlySubmission() {
+            if (confirm('Are you sure you want to submit early? You cannot undo this action.')) {
+                submitExam(true);
+            }
+        }
+
+        function autoSubmit() {
+            alert('Time is up! Your answer sheet has been automatically submitted.');
+            submitExam(false);
+        }
+
+        function submitExam(isEarly) {
+            clearInterval(timerInterval);
+            
+            // Collect student info
+            const studentName = document.getElementById('studentName').value;
+            const studentNumber = document.getElementById('studentNumber').value;
+            
+            if (!studentName || !studentNumber) {
+                alert('Please fill in your name and student number before submitting.');
+                return;
+            }
+
+            // Collect answers
+            const formData = new FormData(document.getElementById('examForm'));
+            const answers = {};
+            for (let [key, value] of formData.entries()) {
+                answers[key] = value;
+            }
+
+            // Grade the exam
+            const results = gradeExam(answers);
+            
+            // Generate report
+            generateReport(studentName, studentNumber, results, isEarly);
+            
+            // Show modal
+            document.getElementById('reportModal').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function gradeExam(answers) {
+            let section1Score = 0;
+            let section2Score = 0;
+            const detailedResults = {};
+
+            // Grade Section 1 (MCQs)
+            for (let i = 1; i <= 25; i++) {
+                const answerKeyName = `q${i}`;
+                const correctAnswer = answerKey[i];
+                const studentAnswer = answers[answerKeyName];
+                
+                detailedResults[answerKeyName] = {
+                    studentAnswer: studentAnswer || 'Not Answered',
+                    correctAnswer: correctAnswer,
+                    isCorrect: studentAnswer === correctAnswer,
+                    marks: studentAnswer === correctAnswer ? 2 : 0
+                };
+
+                if (studentAnswer === correctAnswer) {
+                    section1Score += 2;
+                }
+            }
+
+            // Grade Section 2 (Open-Ended)
+            for (let i = 1; i <= 10; i++) {
+                const answerKeyName = `oe${i}`;
+                const studentAnswer = (answers[answerKeyName] || '').toLowerCase().trim();
+                const criteria = openEndedCriteria[i];
+                
+                let marks = 0;
+                let isCorrect = false;
+                
+                // Check if answer contains required keywords
+                const hasKeywords = criteria.keywords.some(keyword => 
+                    studentAnswer.includes(keyword.toLowerCase())
+                );
+                
+                if (studentAnswer.length > 10 && hasKeywords) {
+                    marks = criteria.score;
+                    isCorrect = true;
+                } else if (studentAnswer.length > 5) {
+                    marks = 2; // Partial credit for effort
+                }
+
+                detailedResults[answerKeyName] = {
+                    studentAnswer: answers[answerKeyName] || 'Not Answered',
+                    correctAnswer: 'See answer key',
+                    isCorrect: isCorrect,
+                    marks: marks,
+                    maxMarks: criteria.score
+                };
+
+                section2Score += marks;
+            }
+
+            return {
+                section1Score,
+                section2Score,
+                totalScore: section1Score + section2Score,
+                maxScore: 100,
+                percentage: Math.round(((section1Score + section2Score) / 100) * 100),
+                detailedResults
+            };
+        }
+
+        function generateReport(name, number, results, isEarly) {
+            document.getElementById('reportStudentInfo').textContent = 
+                `${name} | Student #: ${number} | Score: ${results.totalScore}/100 (${results.percentage}%)`;
+
+            // Categorize performance
+            const categoryPerformance = {};
+            Object.keys(questionCategories).forEach(category => {
+                categoryPerformance[category] = { correct: 0, total: 0, marks: 0, maxMarks: 0 };
+            });
+
+            // Analyze by category
+            Object.entries(results.detailedResults).forEach(([key, value]) => {
+                Object.entries(questionCategories).forEach(([category, questions]) => {
+                    const qNum = parseInt(key.replace('q', '').replace('oe', ''));
+                    const questionKey = key.includes('oe') ? `${qNum}oe` : qNum;
+                    
+                    if (questions.includes(questionKey)) {
+                        categoryPerformance[category].total++;
+                        categoryPerformance[category].maxMarks += value.maxMarks || 2;
+                        if (value.isCorrect) {
+                            categoryPerformance[category].correct++;
+                            categoryPerformance[category].marks += value.maxMarks || 2;
+                        } else {
+                            categoryPerformance[category].marks += value.marks;
+                        }
+                    }
+                });
+            });
+
+            // Determine strengths, weaknesses, and improvements
+            const strengths = [];
+            const weaknesses = [];
+            const improvements = [];
+
+            Object.entries(categoryPerformance).forEach(([category, data]) => {
+                const percentage = (data.marks / data.maxMarks) * 100;
+                if (percentage >= 80) {
+                    strengths.push(`${category} (${Math.round(percentage)}%)`);
+                } else if (percentage < 50) {
+                    weaknesses.push(`${category} (${Math.round(percentage)}%)`);
+                } else {
+                    improvements.push(`${category} (${Math.round(percentage)}%)`);
+                }
+            });
+
+            // Generate prep plan
+            const prepPlan = generatePrepPlan(weaknesses, improvements);
+
+            // Create report HTML
+            const reportHTML = `
+                <div class="score-display">
+                    <div class="score-circle">${results.percentage}%</div>
+                    <h3>Overall Performance</h3>
+                    <p><strong>Section 1 (MCQs):</strong> ${results.section1Score}/50 marks</p>
+                    <p><strong>Section 2 (Open-Ended):</strong> ${results.section2Score}/50 marks</p>
+                    <p><strong>Total Score:</strong> ${results.totalScore}/100 marks</p>
+                    ${isEarly ? '<p style="color: #d97706; margin-top: 10px;"><em>Submitted early by student choice</em></p>' : ''}
+                </div>
+
+                ${strengths.length > 0 ? `
+                <div class="analysis-section">
+                    <h3>🌟 Strengths</h3>
+                    <p>Excellent understanding in:</p>
+                    <ul>
+                        ${strengths.map(s => `<li>${s}</li>`).join('')}
+                    </ul>
+                </div>
+                ` : ''}
+
+                ${weaknesses.length > 0 ? `
+                <div class="analysis-section">
+                    <h3>⚠️ Weaknesses</h3>
+                    <p>Needs focused review in:</p>
+                    <ul>
+                        ${weaknesses.map(w => `<li>${w}</li>`).join('')}
+                    </ul>
+                </div>
+                ` : ''}
+
+                ${improvements.length > 0 ? `
+                <div class="analysis-section">
+                    <h3>📈 Areas for Improvement</h3>
+                    <p>Good foundation, but practice needed in:</p>
+                    <ul>
+                        ${improvements.map(i => `<li>${i}</li>`).join('')}
+                    </ul>
+                </div>
+                ` : ''}
+
+                <div class="prep-plan">
+                    <h3>📚 Personalized Preparation Plan</h3>
+                    <ol>
+                        ${prepPlan.map(plan => `<li>${plan}</li>`).join('')}
+                    </ol>
+                </div>
+
+                <div class="download-section">
+                    <button class="btn btn-primary" onclick="downloadReport('${name}', '${number}', ${results.totalScore}, ${results.percentage})">
+                        📥 Download Complete Grading Report
+                    </button>
+                </div>
+
+                <div class="answer-key">
+                    <h3>Answer Key with Explanations</h3>
+                    ${Object.entries(results.detailedResults).map(([key, value]) => `
+                        <div class="answer-item ${value.isCorrect ? '' : 'wrong'}">
+                            <h4>Question ${key.replace('q', '').replace('oe', '')}</h4>
+                            <p><strong>Your Answer:</strong> ${value.studentAnswer}</p>
+                            <p><strong>Correct:</strong> ${value.correctAnswer}</p>
+                            <p><strong>Marks:</strong> ${value.marks}/${value.maxMarks || 2}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('reportBody').innerHTML = reportHTML;
+        }
+
+        function generatePrepPlan(weaknesses, improvements) {
+            const plan = [];
+            
+            if (weaknesses.some(w => w.includes('Inertia & First Law'))) {
+                plan.push("Review Newton's First Law and inertia concepts. Focus on understanding how mass relates to resistance to motion. Practice identifying balanced vs. unbalanced forces.");
+            }
+            if (weaknesses.some(w => w.includes('Second Law'))) {
+                plan.push("Master the F=ma formula. Practice calculations involving force, mass, and acceleration. Work on understanding direct and inverse proportions. Solve 10 practice problems daily.");
+            }
+            if (weaknesses.some(w => w.includes('Third Law'))) {
+                plan.push("Study action-reaction pairs thoroughly. Practice identifying the two interacting objects. Analyze real-world examples like rockets, swimming, and collisions.");
+            }
+            if (improvements.some(w => w.includes('Inertia & First Law'))) {
+                plan.push("Strengthen First Law understanding by watching Khan Academy videos on inertia. Create 5 real-world examples in your own words.");
+            }
+            if (improvements.some(w => w.includes('Second Law'))) {
+                plan.push("Practice graph interpretation for F=ma relationships. Create flashcards for units and formulas.");
+            }
+            if (improvements.some(w => w.includes('Third Law'))) {
+                plan.push("Draw diagrams showing action-reaction pairs for 5 different scenarios. Label the forces and objects clearly.");
+            }
+            
+            // General recommendations
+            plan.push("Review all class notes and textbook chapters on Newton's Laws. Complete the practice worksheet provided.");
+            plan.push("Form a study group to discuss concepts and quiz each other on definitions and formulas.");
+            plan.push("Schedule a 30-minute review session with the teacher before the next assessment.");
+            
+            return plan;
+        }
+
+        function downloadReport(name, number, score, percentage) {
+            const timestamp = new Date().toLocaleString();
+            let reportContent = `GRADING REPORT - Newton's Laws of Motion\n`;
+            reportContent += `==================================================\n\n`;
+            reportContent += `Student Name: ${name}\n`;
+            reportContent += `Student Number: ${number}\n`;
+            reportContent += `Exam Date: ${timestamp}\n\n`;
+            reportContent += `FINAL SCORE: ${score}/100 (${percentage}%)\n\n`;
+            reportContent += `SECTION BREAKDOWN:\n`;
+            reportContent += `Section 1 (MCQs): ${Math.floor(score/2)}/50\n`;
+            reportContent += `Section 2 (Open-Ended): ${score - Math.floor(score/2)}/50\n\n`;
+            reportContent += `STRENGTHS, WEAKNESSES & PREP PLAN:\n`;
+            reportContent += document.querySelector('.prep-plan').parentElement.innerText;
+            
+            const blob = new Blob([reportContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Newton_Laws_Report_${name.replace(/\s+/g, '_')}_${number}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        function closeReport() {
+            document.getElementById('reportModal').style.display = 'none';
+            // Optionally redirect or reset exam
+            if (confirm('Close this report? The exam will be cleared.')) {
+                location.reload();
+            }
+        }
+
+        // Initialize exam on page load
+        window.onload = function() {
+            generateMCQs();
+            generateOpenEnded();
+            startTimer();
+        };
+    </script>
+</body>
+</html>
